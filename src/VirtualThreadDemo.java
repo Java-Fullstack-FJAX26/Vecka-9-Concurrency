@@ -9,10 +9,11 @@ public class VirtualThreadDemo {
 
         // Skapa en trådpool som skapar en NY virtuell tråd för VARJE uppgift
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            for (int i = 1; i <= 1_000; i++) {
+            for (int i = 1; i <= 10000; i++) {
                 final int taskId = i;
                 executor.submit(() -> {
                     Thread.sleep(1000); // Simulerar I/O-blockering
+                    IO.println(taskId);
                     return taskId;
                 });
             }
